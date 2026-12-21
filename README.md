@@ -30,6 +30,7 @@ Then open <http://localhost:8080>. Everything runs from `game/` as plain static 
 | F | raise or lower the UV lamp (once you have it) |
 | M | mute the procedural soundtrack |
 | Esc | pause |
+| digits / Enter / Backspace / Esc | type the year, try it, erase, step away (safe keypad open) |
 
 Clicks work everywhere a key does: clicking a prop in reach examines it, and the safe's
 keypad is fully clickable.
@@ -63,7 +64,8 @@ the win screen tallies your examines and wrong codes.
   every sound from oscillators and filtered noise — no audio files.
 - `?seed=N` fixes the dust field and staged scenes; `?shot=play|uv|gears|escape&seed=N` stages
   one of the four judge screenshots deterministically (`window.__shotReady` when painted).
-- `window.__clockmaker` is a development console handle for test harnesses.
+- `window.__clockmaker` is a development console handle for test harnesses: `{ world, renderer,
+  startGame }` — drive the world directly, redraw through the renderer, or restart the hour.
 
 ---
 

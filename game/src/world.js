@@ -128,7 +128,6 @@ export function createWorld(random) {
     best: 0,
   };
   let event = EVENT_NONE;
-  let tickAccumulator = 0;
 
   function toast(text) {
     state.toast = { text, ttl: 3.4 };
@@ -337,7 +336,6 @@ export function createWorld(random) {
     if (state.toast) { state.toast.ttl -= dt; if (state.toast.ttl <= 0) state.toast = null; }
 
     // The clockmaker's hour runs only while the escape is live.
-    tickAccumulator += dt;
     state.clock -= dt;
     if (Math.floor(state.clock) !== Math.floor(state.clock + dt)) sfx('tick');
     if (state.clock <= 0 && !state.flags.escaped) {
